@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Spoofify</title>
+<style>
+  body {
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+
+  button {
+    background: #ff209f;
+    color: white;
+    border: none;
+    padding: 45px 30px;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 80px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.08);
+    background: #ffa202;
+  }
+
+  p {
+    color: #aaa;
+    margin-top: 25px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Spoofify Wrapped</h1>
+
+<button onclick="randomVideo()">
+  Click!
+</button>
+
+<p id="counter"> Music Discovered : 0</p>
+
+<script>
+const videos = [
+
+ "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+ "https://www.youtube.com/watch?v=ZVvRjJAeAvA",
+ "https://www.youtube.com/watch?v=pqobRu9aR3M",
+ "https://www.youtube.com/watch?v=ZYNRaq_4OcU",
+ "https://www.youtube.com/watch?v=B4c_SkROzzo",
+ "https://www.youtube.com/watch?v=3Sn6njCHCNA",
+ "https://www.youtube.com/watch?v=ytkWYCoyLk8",
+ "https://www.youtube.com/watch?v=AKZ1oa-LbjQ&list=RDAKZ1oa-LbjQ&start_radio=1&rv=ytkWYCoyLk8",
+ "https://www.youtube.com/watch?v=IM-s3QwWiQ8",
+ "https://youtu.be/q4Rz_DnoA-M?si=wS1vb92xGWlnpGnT",
+ "https://youtu.be/4JkIs37a2JE?si=3-D0JIMZKdi__egq",
+ "https://www.youtube.com/watch?v=VpQhVl-WkHo",
+ "https://www.youtube.com/watch?v=5mKX21of0sM",
+ "https://www.youtube.com/watch?v=KVYup3Qwh8Q",
+ "https://www.youtube.com/watch?v=ZEh9QAmy3lg",
+ "https://www.youtube.com/watch?v=52Gg9CqhbP8",
+ "https://www.youtube.com/watch?v=6okxuiiHx2w",
+ "https://www.youtube.com/watch?v=sRAHBIvdWUE",
+ "https://www.youtube.com/watch?v=wCDIYvFmgW8",
+ "https://www.youtube.com/watch?v=fBGSJ3sbivI",
+ "https://www.youtube.com/watch?v=JYuyWrkwpok",
+ "https://www.youtube.com/watch?v=CD-E-LDc384",
+ "https://www.youtube.com/watch?v=OeaKhdxzTNY",
+ "https://www.youtube.com/watch?v=k1BneeJTDcU",
+ "https://www.youtube.com/watch?v=fTH71AAxXmM",
+ "https://www.youtube.com/watch?v=K0HSD_i2DvA",
+ "https://www.youtube.com/watch?v=1RKqOmSkGgM",
+ "https://www.youtube.com/watch?v=CDl9ZMfj6aE",
+ "https://www.youtube.com/watch?v=-sVB91NTa4A",
+ "https://www.youtube.com/watch?v=16y1AkoZkmQ",
+ "https://www.youtube.com/watch?v=Y-9Y4CCIWnM",
+ "https://www.youtube.com/watch?v=zWaymcVmJ-A",
+ "https://www.youtube.com/watch?v=ivUKtapmUB8",
+ "https://www.youtube.com/watch?v=TMSlTQmDLx4",
+ "https://www.youtube.com/watch?v=3WHp53NgbJE",
+ "https://www.youtube.com/watch?v=010KyIQjkTk",
+ "https://www.youtube.com/watch?v=IGMabBGydC0&list=RDAKZ1oa-LbjQ&index=29",
+ "https://www.youtube.com/watch?v=c9r1Vfb51X8&list=RDc9r1Vfb51X8&start_radio=1",
+ "https://www.youtube.com/watch?v=RacxNskxySo",
+ "https://www.youtube.com/watch?v=8nW4jypamrA",
+ "https://www.youtube.com/watch?v=hBie-xdbLeM",
+ "https://www.youtube.com/watch?v=LemG0cvc4oU",
+ "https://www.youtube.com/watch?v=h66dI0q_9As",
+ "https://www.youtube.com/watch?v=h6-h1gIwwSI",
+ "https://www.youtube.com/watch?v=nbmVTIYkbOo",
+ "https://www.youtube.com/watch?v=fe5CvyC3rZg",
+ "https://www.youtube.com/watch?v=9EcjWd-O4jI",
+ "https://www.youtube.com/watch?v=sHLEZ8YdiNo&list=RDAKZ1oa-LbjQ&index=5",
+ "https://www.youtube.com/watch?v=4X4uckVyk9o",
+ "https://www.youtube.com/watch?v=lIxQe1R5hs0",
+ "https://www.youtube.com/watch?v=1lyu1KKwC74",
+ "https://www.youtube.com/watch?v=VKjEdYrx9P0",
+ "https://www.youtube.com/watch?v=2SUwOgmvzK4",
+ "https://www.youtube.com/watch?v=Dy4HA3vUv2c",
+ "https://www.youtube.com/watch?v=8LvAiJYKoSM",
+ "https://www.youtube.com/watch?v=O4irXQhgMqg",
+ "https://www.youtube.com/watch?v=ElX7x_qNUYQ",
+ "https://www.youtube.com/watch?v=hh1WeQxfCX0",
+ "https://www.youtube.com/watch?v=q3lX2p_Uy9I",
+ "https://www.youtube.com/watch?v=OJWJE0x7T4Q",
+ "https://www.youtube.com/watch?v=rY0WxgSXdEE",
+
+];
+
+let playedVideos = new Set();
+
+//picking a random video from Playlist
+function randomVideo() {
+  const index = Math.floor(Math.random() * videos.length);
+  const selectedVideo = videos[index];
+
+  // Adding videos (duplicates are not counted)
+  playedVideos.add(selectedVideo);
+
+  // Counter keeps count of unique plays
+  document.getElementById("counter").textContent =
+    "Music discovered: " + playedVideos.size + "/60";
+
+  window.open(selectedVideo, "_blank");
+}
+</script>
+
+</body>
+</html>
